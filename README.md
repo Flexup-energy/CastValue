@@ -70,7 +70,7 @@ Three scenarios are evaluated for each day:
 
 Trading decisions are optimised on forecast prices. Realised margin is always calculated on **actual prices**.
 
-The dataset covers DE-LU at native 15-minute resolution from 18 October 2025 through 22 February 2026 (126 days).
+The dataset covers DE-LU at native 15-minute resolution from 18 October 2025 through 21 February 2026: 124 complete days (4 to 6 January are left out because of a gap in the data; see `data/README.md`).
 
 For the full mathematical formulation see `docs/methodology/DAA_DE_LU_Formulation_v1.1.pdf`.
 
