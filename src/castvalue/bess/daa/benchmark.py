@@ -19,7 +19,7 @@ old notebook's pattern of letting each named scenario's SOC evolve
 independently across days -- that would NOT give this guarantee, since
 PF's day-N starting SOC isn't then guaranteed to dominate another
 scenario's day-N SOC). Verified empirically too: zero ceiling violations
-across all 252 real forecast-day pairs in
+across all 248 real forecast-day pairs (124 complete days) in
 tests/bess/daa/golden/daa_de_lu_golden.json, and again directly through
 this adapter in test_bess_daa_benchmark.py.
 """

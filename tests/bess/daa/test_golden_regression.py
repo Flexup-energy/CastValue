@@ -14,15 +14,14 @@ import json
 import shutil
 from pathlib import Path
 
-import pandas as pd
 import pytest
 
 from castvalue.bess.daa.optimizer import Optimizer
+from daa_data import load_daa_days
 
 GLPSOL_PATH = shutil.which("glpsol") or "/opt/anaconda3/bin/glpsol"
 
 GOLDEN_PATH = Path(__file__).parent / "golden" / "daa_de_lu_golden.json"
-DATA_PATH = Path(__file__).parent.parent.parent.parent / "data" / "master_energy_data_v2.csv"
 
 SCENARIO_COLUMNS = {
     "Persistence":      {"daa_f": "daa_persistence_forecast", "perfect": False},
@@ -42,11 +41,9 @@ def golden():
 
 @pytest.fixture(scope="module")
 def df(golden):
-    data = pd.read_csv(DATA_PATH)
-    data["timestamp_utc"] = pd.to_datetime(data["timestamp_utc"], utc=True)
-    num_days = golden["num_days"]
-    data = data.iloc[: num_days * 96].reset_index(drop=True)
-    data["day_index"] = [d for d in range(1, num_days + 1) for _ in range(96)]
+    # Complete UTC days only, as in the notebook (CAS-274, see daa_data.py).
+    data, days = load_daa_days()
+    assert [str(d) for d in days] == [day["date"] for day in golden["scenarios"]["Perfect"]["daily"]]
     return data
 
 

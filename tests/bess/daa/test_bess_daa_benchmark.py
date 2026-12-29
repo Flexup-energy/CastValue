@@ -12,15 +12,14 @@ import json
 import shutil
 from pathlib import Path
 
-import pandas as pd
 import pytest
 
 from castvalue.bess.daa import BessDaaBenchmark, DaaConfig, Optimizer, cast_value
 from castvalue.core import assert_ceiling, run_all_coalitions
+from daa_data import load_daa_days
 
 GLPSOL_PATH = shutil.which("glpsol") or "/opt/anaconda3/bin/glpsol"
 GOLDEN_PATH = Path(__file__).parent / "golden" / "daa_de_lu_golden.json"
-DATA_PATH = Path(__file__).parent.parent.parent.parent / "data" / "master_energy_data_v2.csv"
 
 
 @pytest.fixture
@@ -97,11 +96,8 @@ def test_cast_value_is_score_difference(benchmark, config):
 def golden_and_data():
     with open(GOLDEN_PATH) as f:
         golden = json.load(f)
-    df = pd.read_csv(DATA_PATH)
-    df["timestamp_utc"] = pd.to_datetime(df["timestamp_utc"], utc=True)
-    num_days = golden["num_days"]
-    df = df.iloc[: num_days * 96].reset_index(drop=True)
-    df["day_index"] = [d for d in range(1, num_days + 1) for _ in range(96)]
+    # Complete UTC days only, as in the notebook (CAS-274, see daa_data.py).
+    df, _ = load_daa_days()
     return golden, df
 
 
